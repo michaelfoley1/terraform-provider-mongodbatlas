@@ -98,7 +98,7 @@ steps:
         responses:
           - response_index: 0
             status: 200
-            text: "import_GET__api_atlas_v2_groups_{groupId}_containers?providerName=AWS_2023-01-01.json"
+            text: "import_GET__api_atlas_v2_groups_{groupId}_containers_providerName=AWS_2023-01-01.json"
       - path: /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/processArgs
         method: GET
         version: '2023-01-01'
