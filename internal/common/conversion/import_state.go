@@ -3,6 +3,7 @@ package conversion
 import (
 	"context"
 	"fmt"
+	"net/url"
 	"regexp"
 	"strings"
 
@@ -16,7 +17,16 @@ func ImportSplit(importRaw string, expectedParts int) (ok bool, parts []string) 
 	if len(parts) != expectedParts {
 		return false, nil
 	}
-	return true, parts
+	// URL-decode each part to allow encoded separators (e.g., %2F for "/")
+	decoded := make([]string, len(parts))
+	for i, p := range parts {
+		v, err := url.PathUnescape(p)
+		if err != nil {
+			return false, nil
+		}
+		decoded[i] = v
+	}
+	return true, decoded
 }
 
 func ImportStateProjectIDClusterName(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse, attrNameProjectID, attrNameClusterName string) {

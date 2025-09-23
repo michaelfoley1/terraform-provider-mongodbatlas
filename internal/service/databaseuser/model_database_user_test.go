@@ -371,53 +371,59 @@ func getDatabaseUserModel(roles, labels, scopes basetypes.SetValue, password typ
 
 func TestSplitDatabaseUserImportID(t *testing.T) {
 	tests := map[string]struct {
-		importID    string
-		projectID   string
-		username    string
-		authDBName  string
-		errorString string
+	importID    string
+	projectID   string
+	username    string
+	authDBName  string
+	errorString string
 	}{
-		"valid input": {
-			importID:   "664619d870c247237f4b86a6/my-username-dash/my-db-name",
-			projectID:  "664619d870c247237f4b86a6",
-			username:   "my-username-dash",
-			authDBName: "my-db-name",
-		},
-		"valid input legacy": {
-			importID:   "664619d870c247237f4b86a6-myUsernameCamel-mydbname",
-			projectID:  "664619d870c247237f4b86a6",
-			username:   "myUsernameCamel",
-			authDBName: "mydbname",
-		},
-		"invalid input projectID": {
-			importID:    "part1/part2/part3",
-			projectID:   "part1",
-			username:    "part2",
-			authDBName:  "part3",
-			errorString: "project_id must be a 24 character hex string: part1",
-		},
-		"invalid input with more parts": {
-			importID:    "part1/part2/part3/part4",
-			projectID:   "",
-			username:    "",
-			authDBName:  "",
-			errorString: databaseuser.ErrorImportFormat,
-		},
-		"invalid input with less parts": {
-			importID:    "part1/part2",
-			projectID:   "",
-			username:    "",
-			authDBName:  "",
-			errorString: databaseuser.ErrorImportFormat,
-		},
-		"empty input": {
-			importID:    "",
-			projectID:   "",
-			username:    "",
-			authDBName:  "",
-			errorString: databaseuser.ErrorImportFormat,
-		},
-	}
+	"valid input": {
+	importID:   "664619d870c247237f4b86a6/my-username-dash/my-db-name",
+	projectID:  "664619d870c247237f4b86a6",
+	username:   "my-username-dash",
+	authDBName: "my-db-name",
+	},
+	"valid input with urlencoded slashes": {
+	importID:   "664619d870c247237f4b86a6/my%2Fusername/my%2Fdb%2Fname",
+	projectID:  "664619d870c247237f4b86a6",
+	username:   "my/username",
+	authDBName: "my/db/name",
+	},
+	"valid input legacy": {
+	importID:   "664619d870c247237f4b86a6-myUsernameCamel-mydbname",
+	projectID:  "664619d870c247237f4b86a6",
+	username:   "myUsernameCamel",
+	authDBName: "mydbname",
+	},
+	"invalid input projectID": {
+	 importID:    "part1/part2/part3",
+	projectID:   "part1",
+	username:    "part2",
+	authDBName:  "part3",
+	errorString: "project_id must be a 24 character hex string: part1",
+	},
+	"invalid input with more parts": {
+	 importID:    "part1/part2/part3/part4",
+	projectID:   "",
+	username:    "",
+	authDBName:  "",
+	errorString: databaseuser.ErrorImportFormat,
+	},
+	"invalid input with less parts": {
+	 importID:    "part1/part2",
+	projectID:   "",
+	username:    "",
+	authDBName:  "",
+	errorString: databaseuser.ErrorImportFormat,
+	},
+	"empty input": {
+	  importID:    "",
+				projectID:   "",
+				username:    "",
+				authDBName:  "",
+				errorString: databaseuser.ErrorImportFormat,
+			},
+		}
 
 	for name, tc := range tests {
 		t.Run(name, func(t *testing.T) {

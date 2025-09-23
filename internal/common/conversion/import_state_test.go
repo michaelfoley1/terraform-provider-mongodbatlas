@@ -26,33 +26,39 @@ func TestValidateClusterName(t *testing.T) {
 
 func TestImportSplit(t *testing.T) {
 	tests := map[string]struct {
-		importRaw     string
-		parts         []string
-		expectedParts int
-		expected      bool
+	importRaw     string
+	parts         []string
+	expectedParts int
+	expected      bool
 	}{
-		"valid input": {
-			importRaw:     "part1/part2/part3",
-			expectedParts: 3,
-			expected:      true,
-			parts:         []string{"part1", "part2", "part3"},
-		},
-		"invalid input with more parts than expected": {
-			importRaw:     "part1/part2/part3/part4",
-			expectedParts: 3,
-			expected:      false,
-			parts:         nil,
-		},
+	"valid input": {
+	importRaw:     "part1/part2/part3",
+	expectedParts: 3,
+	expected:      true,
+	parts:         []string{"part1", "part2", "part3"},
+	},
+	"valid input with urlencoded slashes": {
+	importRaw:     "part1/part%2F2/part3%2Ftail",
+	expectedParts: 3,
+	expected:      true,
+	parts:         []string{"part1", "part/2", "part3/tail"},
+	},
+	 "invalid input with more parts than expected": {
+				importRaw:     "part1/part2/part3/part4",
+	  expectedParts: 3,
+	 expected:      false,
+	parts:         nil,
+	},
 	}
 
 	for name, tc := range tests {
-		t.Run(name, func(t *testing.T) {
-			ok, parts := conversion.ImportSplit(tc.importRaw, tc.expectedParts)
-			if tc.expected {
-				assert.Len(t, parts, tc.expectedParts)
-			}
-			assert.Equal(t, tc.expected, ok)
-			assert.Equal(t, tc.parts, parts)
-		})
+	t.Run(name, func(t *testing.T) {
+	 ok, parts := conversion.ImportSplit(tc.importRaw, tc.expectedParts)
+	  if tc.expected {
+	    assert.Len(t, parts, tc.expectedParts)
+				}
+				assert.Equal(t, tc.expected, ok)
+				assert.Equal(t, tc.parts, parts)
+			})
+		}
 	}
-}
